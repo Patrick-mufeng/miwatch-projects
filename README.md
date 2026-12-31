@@ -67,6 +67,24 @@
 | `miwatch-voice/` | 手表端:按住说话的语音输入 App,录音经 UDP 实时推送到 PC |
 | `voice-bridge/` | PC 端:语音桥,接收手表音频并接入豆包语音输入法(改版),实现中文实时听写;从源码运行(入口 `启动语音桥.bat`) |
 
+#### 使用方法
+
+**链路**:手表按住 PTT 说话 → 音频推送到 PC → PC 端流式识别 → 文字直接打进当前焦点窗口。
+
+**PC 端(Windows + Python 3.9+)**
+1. 克隆本仓库,进入 `voice-bridge/`
+2. 双击 `启动语音桥.bat` —— 首次运行自动创建虚拟环境并安装依赖,出现托盘图标即已就绪
+3. Windows 防火墙需放行 TCP 9527 入站(首次运行弹窗选"允许"即可)
+
+**手表端(Wear OS)**
+1. 从 [Releases](../../releases) 下载 `miwatch-voice-debug.apk`,`adb install` 安装
+2. 手表与 PC 连同一 Wi-Fi,打开 App 即通过 UDP 广播自动发现 PC 并连接,零配置
+3. 备选连接:PC 不在同一网段时,将 `PC IP:9527` 写入手表端 `files/pc.txt` 直连;或 USB 调试下执行 `adb reverse tcp:9527 tcp:9527` 走本机回环
+
+**识别引擎**:默认豆包云端 API(无需登录、无需密钥);切换豆包本地 / 千问 / 微信输入法 / 百度 / 讯飞,改 `voice-bridge/app/config.json` 的 `asr_engine` 即可。
+
+**已知限制**:手表端布局按 XMWT01(368×448、62px 圆角)设计,其他 Wear OS 手表可用但未专门适配;PC 端仅支持 Windows;PC 麦克风模式的完整说明(与手表模式互不影响)见 `voice-bridge/README.md`。
+
 ## 其他目录
 
 | 目录 | 说明 |
