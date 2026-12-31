@@ -60,20 +60,12 @@
 
 ---
 
-## 项目一览
-
 ### PTT 语音输入(手表 ↔ PC 实时中文听写)
 
 | 目录 | 说明 |
 |---|---|
 | `miwatch-voice/` | 手表端:按住说话的语音输入 App,录音经 UDP 实时推送到 PC |
 | `voice-bridge/` | PC 端:语音桥,接收手表音频并接入豆包语音输入法(改版),实现中文实时听写;从源码运行(入口 `启动语音桥.bat`) |
-
-### 导航(手机端)
-
-| 目录 | 说明 |
-|---|---|
-| `phone-nav/` | 手机端:高德搜索/路线/导航数据采集,BLE 转发给手表端 App(手表端未随本仓库发布) |
 
 ## 其他目录
 
@@ -87,7 +79,6 @@
 ## 说明
 
 - 构建产物(`build/`、`logs/`、APK 等)不入库;当前可用的构建见 [Releases](../../releases)。
-- 手表端导航 App 为本地开发,不随本仓库发布。
-- 高德开放平台 key 需在 phone-nav 运行时自行填写,仓库中不包含。
-- voice-bridge 的第三方组件许可见其 `THIRD_PARTY_NOTICES.md`;云端识别引擎协议思路参考了 [J3n5en/voicekey](https://github.com/J3n5en/voicekey)。
+- 导航项目(手表端 miwatch-nav + 手机端 phone-nav)为本地开发,不随本仓库发布。
 - `refs/_amap-sdk-inspect` 为本地逆向分析材料,不随仓库发布。
+- voice-bridge 的第三方组件许可见其 `THIRD_PARTY_NOTICES.md`;云端识别引擎协议思路参考了 [J3n5en/voicekey](https://github.com/J3n5en/voicekey)。
