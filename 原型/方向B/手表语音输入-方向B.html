@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手表语音输入 · 方向B 舷窗仪表</title>
+<style>
+:root{
+  --stage:#131417; --stage-fg:#dbdde2; --stage-muted:#93969e; --stage-line:rgba(255,255,255,.09);
+  --w:368px; --h:448px; --r:62px;
+  /* 本方向可调参数 */
+  --bg:#0f1214; --panel:rgba(240,166,60,.14); --fg:#e8e3d5; --muted:#8f8a7c; --dim:rgba(232,227,213,.55);
+  --accent:#f0a63c;
+  --font-body:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --font-mono:Consolas,"Cascadia Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--stage);
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--stage-fg);font-family:var(--font-body);padding:52px 44px 60px;
+}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--stage-muted);text-transform:uppercase}
+h1{font-size:27px;font-weight:600;letter-spacing:-.01em;margin-top:10px}
+.lede{font-size:14.5px;line-height:1.65;color:var(--stage-muted);margin-top:12px;max-width:640px}
+.specs{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.specs span{border:1px solid var(--stage-line);border-radius:999px;padding:5px 13px;font-size:12px;letter-spacing:.05em;color:var(--stage-muted)}
+.watchrow{display:flex;gap:44px;flex-wrap:wrap;margin-top:44px}
+.watch{margin:0}
+.watch .tag{font-size:12px;letter-spacing:.14em;color:var(--stage-muted);margin-bottom:14px}
+.device{padding:14px;border-radius:calc(var(--r) + 14px);background:#1c1e22;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 26px 64px rgba(0,0,0,.55);width:fit-content}
+.screen{width:var(--w);height:var(--h);border-radius:var(--r);overflow:hidden;position:relative;
+  background:var(--bg);color:var(--fg);font-family:var(--font-body)}
+.notes{font-size:12.5px;line-height:1.75;color:var(--stage-muted);margin-top:16px;max-width:396px}
+.notes b{color:var(--stage-fg);font-weight:600}
+footer{margin-top:52px;border-top:1px solid var(--stage-line);padding-top:20px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--stage-muted);line-height:1.7}
+/* ---------- 屏内 ---------- */
+.hud{position:absolute;top:36px;left:0;right:0;display:flex;justify-content:center;gap:10px;align-items:center;
+  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.1em;color:var(--muted)}
+.hud .sep{color:var(--dim)}
+.hud .on{color:var(--fg)}
+.pip{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.pip.live{background:var(--accent)}
+.gauge{position:absolute;top:64px;left:50%;transform:translateX(-50%);width:250px;height:250px}
+.gauge svg{width:100%;height:100%;overflow:visible}
+.track{fill:none;stroke:var(--panel);stroke-width:7;stroke-linecap:round}
+.ticks{fill:none;stroke:var(--dim);stroke-width:1.5}
+.val{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;
+  stroke-dasharray:var(--p,10) 100;filter:drop-shadow(0 0 5px rgba(240,166,60,.45))}
+.val.anim{animation:arcfill 2.6s ease-in-out infinite}
+@keyframes arcfill{0%{stroke-dasharray:8 100}45%{stroke-dasharray:72 100}62%{stroke-dasharray:58 100}100%{stroke-dasharray:72 100}}
+.readout{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.big{font-family:var(--font-mono);font-size:40px;font-weight:600;letter-spacing:.02em;color:var(--fg)}
+.big.idle{font-size:20px;letter-spacing:.5em;text-indent:.5em;color:var(--dim);font-family:var(--font-body)}
+.sub{font-size:12px;letter-spacing:.3em;text-indent:.3em;color:var(--muted)}
+.lvl{display:flex;gap:4px;height:22px;align-items:flex-end}
+.lvl i{width:4px;background:var(--accent);border-radius:2px;height:30%;
+  animation:eq .9s ease-in-out infinite alternate}
+.lvl i:nth-child(2){animation-duration:.7s;height:70%}
+.lvl i:nth-child(3){animation-duration:1.1s;height:45%}
+.lvl i:nth-child(4){animation-duration:.8s;height:85%}
+.lvl i:nth-child(5){animation-duration:1s;height:55%}
+@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1.25)}}
+.press{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:220px;height:58px;
+  border:1.5px solid var(--accent);border-radius:999px;background:none;color:var(--accent);
+  font-size:15px;letter-spacing:.3em;text-indent:.3em;font-family:var(--font-body);cursor:pointer}
+.press.hot{background:var(--accent);color:#12100a;box-shadow:0 0 22px rgba(240,166,60,.35)}
+.fin{font-size:14px;line-height:1.6;color:var(--fg);max-width:176px;text-align:center;margin-top:10px}
+.fin.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stat{position:absolute;left:0;right:0;bottom:118px;text-align:center;font-family:var(--font-mono);
+  font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.val.think{stroke:rgba(232,227,213,.7);filter:none;animation:think 1.6s ease-in-out infinite}
+@keyframes think{0%{stroke-dasharray:8 100}45%{stroke-dasharray:64 100}62%{stroke-dasharray:40 100}100%{stroke-dasharray:64 100}}
+/* 全文页 */
+.flhead{position:absolute;top:44px;left:0;right:0;text-align:center;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.flhead b{color:var(--fg);font-weight:600}
+.fprog{position:absolute;top:80px;left:44px;right:44px;height:2px;background:rgba(232,227,213,.12)}
+.fprog i{display:block;height:100%;width:34%;background:var(--accent)}
+.ftext{position:absolute;top:100px;left:44px;right:44px;bottom:92px;overflow:hidden;
+  font-size:20px;line-height:1.8;color:var(--fg)}
+.ftext::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;
+  background:linear-gradient(rgba(15,18,20,0),var(--bg))}
+.fhint{position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.1em;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">miwatch-voice · 设计方向 B</div>
+  <h1>舷窗仪表 — 像仪表，不像聊天</h1>
+  <p class="lede">深灰座舱底色配琥珀荧光读数：270° 弧形电平表 + 等宽计时数字，说话状态一眼可读。底部一根压杆式 PTT，按下整条弧线充能。接入 AI 后追加两态：原文先行上电脑屏，PC 弹出选择卡由用户二选一。长文三层处理：读数态自动折叠 → 单击进全文页（表冠滚动）→ 可选 TTS 朗读。</p>
+  <div class="specs"><span>368 × 448</span><span>圆角 62 px</span><span>五状态 · 长文两视图</span><span>示例数据</span></div>
+</header>
+
+<main class="watchrow">
+  <figure class="watch">
+    <div class="tag">01 · 待机</div>
+    <div class="device"><div class="screen">
+      <div class="hud"><span class="pip"></span><span class="on">PC 已连接</span><span class="sep">/</span>豆包云端</div>
+      <div class="gauge">
+        <svg viewBox="0 0 250 250" aria-hidden="true">
+          <circle class="ticks" cx="125" cy="125" r="112" stroke-dasharray="1.5 8.2"/>
+          <path class="track" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+          <path class="val" style="--p:10" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+        </svg>
+        <div class="readout"><div class="big idle">待机</div><div class="sub">READY</div></div>
+      </div>
+      <button class="press">按住说话</button>
+    </div></div>
+    <figcaption class="notes"><b>待机</b>：刻度环 + 270° 轨道弧，弧上保留 10% 底量提示可充能范围；中央「待机」小字距排开，像仪表铭牌。</figcaption>
+  </figure>
+
+  <figure class="watch">
+    <div class="tag">02 · 聆听中</div>
+    <div class="device"><div class="screen">
+      <div class="hud"><span class="pip live"></span><span class="on">聆听中</span><span class="sep">/</span>豆包云端</div>
+      <div class="gauge">
+        <svg viewBox="0 0 250 250" aria-hidden="true">
+          <circle class="ticks" cx="125" cy="125" r="112" stroke-dasharray="1.5 8.2"/>
+          <path class="track" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+          <path class="val anim" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+        </svg>
+        <div class="readout">
+          <div class="big">00:04</div>
+          <div class="lvl"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <button class="press hot">松手发送</button>
+    </div></div>
+    <figcaption class="notes"><b>聆听</b>：琥珀弧随音量充能并微微溢光，中央等宽计时走秒，弧心五根电平柱；压杆反色为实心琥珀。</figcaption>
+  </figure>
+
+  <figure class="watch">
+    <div class="tag">03 · 已输入</div>
+    <div class="device"><div class="screen">
+      <div class="hud"><span class="pip"></span><span class="on">PC 已连接</span><span class="sep">/</span>豆包云端</div>
+      <div class="gauge">
+        <svg viewBox="0 0 250 250" aria-hidden="true">
+          <circle class="ticks" cx="125" cy="125" r="112" stroke-dasharray="1.5 8.2"/>
+          <path class="track" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+          <path class="val" style="--p:100;stroke:rgba(232,227,213,.25);filter:none" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+        </svg>
+        <div class="readout">
+          <div class="big idle" style="letter-spacing:.2em;text-indent:.2em;color:var(--fg)">完成</div>
+          <div class="fin">明天下午三点提醒我给老周回电话。</div>
+        </div>
+      </div>
+      <div class="stat">15 字 · 0.4 秒</div>
+      <button class="press" style="border-color:var(--panel);color:var(--muted)">回待机</button>
+    </div></div>
+    <figcaption class="notes"><b>完成</b>：弧线转灰白满圈表示「落表」，结果落在读数卡里，统计行用等宽字体像仪表读数。</figcaption>
+  </figure>
+
+  <figure class="watch">
+    <div class="tag">04 · AI 整理中</div>
+    <div class="device"><div class="screen">
+      <div class="hud"><span class="pip live"></span><span class="on">整理中</span><span class="sep">/</span>豆包云端</div>
+      <div class="gauge">
+        <svg viewBox="0 0 250 250" aria-hidden="true">
+          <circle class="ticks" cx="125" cy="125" r="112" stroke-dasharray="1.5 8.2"/>
+          <path class="track" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+          <path class="val think" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+        </svg>
+        <div class="readout">
+          <div class="big idle" style="letter-spacing:.2em;text-indent:.2em;color:var(--fg)">整理中</div>
+          <div class="sub">POLISH</div>
+        </div>
+      </div>
+      <div class="stat">原文已先行输入电脑 · 15 字</div>
+      <button class="press" style="border-color:var(--panel);color:var(--muted)">无需操作</button>
+    </div></div>
+    <figcaption class="notes"><b>整理中</b>：松手后原文已即刻打进电脑光标处（不等 AI）；弧线从琥珀转为灰白扫动，表示后台润色，约 1 秒，全程无需操作。</figcaption>
+  </figure>
+
+  <figure class="watch">
+    <div class="tag">05 · 已整理</div>
+    <div class="device"><div class="screen">
+      <div class="hud"><span class="pip"></span><span class="on">已整理</span><span class="sep">/</span>豆包云端</div>
+      <div class="gauge">
+        <svg viewBox="0 0 250 250" aria-hidden="true">
+          <circle class="ticks" cx="125" cy="125" r="112" stroke-dasharray="1.5 8.2"/>
+          <path class="track" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+          <path class="val" style="--p:100;stroke:rgba(232,227,213,.25);filter:none" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+        </svg>
+        <div class="readout">
+          <div class="big idle" style="letter-spacing:.2em;text-indent:.2em;color:var(--fg)">已整理</div>
+          <div class="fin">提醒：明天 15:00 给老周回电话。</div>
+        </div>
+      </div>
+      <div class="stat">15 字 → 14 字 · 整理 0.8 秒</div>
+      <button class="press" style="border-color:var(--panel);color:var(--muted)">回待机</button>
+    </div></div>
+    <figcaption class="notes"><b>已整理</b>：电脑光标处的原文被润色版原位替换，Ctrl+Z 随时恢复原文；手表只读润色摘要与耗时，不占小屏读长文。</figcaption>
+  </figure>
+
+  <figure class="watch">
+    <div class="tag">06 · 长文读数（03/05 的长文变体）</div>
+    <div class="device"><div class="screen">
+      <div class="hud"><span class="pip"></span><span class="on">已输入</span><span class="sep">/</span>豆包云端</div>
+      <div class="gauge">
+        <svg viewBox="0 0 250 250" aria-hidden="true">
+          <circle class="ticks" cx="125" cy="125" r="112" stroke-dasharray="1.5 8.2"/>
+          <path class="track" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+          <path class="val" style="--p:100;stroke:rgba(232,227,213,.25);filter:none" d="M48.5 192.9 A103 103 0 1 1 201.5 192.9" pathLength="100"/>
+        </svg>
+        <div class="readout">
+          <div class="big idle" style="letter-spacing:.2em;text-indent:.2em;color:var(--fg)">完成</div>
+          <div class="fin clamp">今天下午的会主要聊了三件事，第一是新版本的发布时间定在下周三，第二是客服反馈的登录问题已经修复。</div>
+        </div>
+      </div>
+      <div class="stat">47 字 · 全文在电脑 · 0.4 秒</div>
+      <button class="press" style="border-color:var(--panel);color:var(--muted)">回待机</button>
+    </div></div>
+    <figcaption class="notes"><b>长文</b>：读数区永远只显示前两行 + 省略号，字数统计明示「全文在电脑」——手表是仪表不是阅读屏；想看全文时单击读数态进入 07 全文页。</figcaption>
+  </figure>
+
+  <figure class="watch">
+    <div class="tag">07 · 全文页（读数态单击进入）</div>
+    <div class="device"><div class="screen">
+      <div class="flhead">全文 · <b>120 字</b></div>
+      <div class="fprog"><i></i></div>
+      <div class="ftext">今天下午的会主要聊了三件事，第一是新版本的发布时间定在下周三，第二是客服反馈的登录问题已经修复，让测试再回归一遍，第三就是下个月的排期，大家今天下班前把需求提交上来，另外周五团建报名截止明天中午，会议纪要我整理好会发到群里，有补充的现在提。</div>
+      <div class="fhint">表冠滚动 · 双击退出</div>
+    </div></div>
+    <figcaption class="notes"><b>全文页</b>：硬件表冠滚动（XMWT01 自带 rotary crown，长文最顺手的输入方式）或手指拖拽；按句号分段留呼吸，顶部细进度条标示位置；双击或表冠按压退回读数态。实现要点：这台 ROM 的容器不给 MATCH_PARENT 宽度，滚动视图必须显式像素宽，否则文字不换行且右侧被裁。M2+ 可选：用表自带的小爱 TTS 引擎把全文朗读出来。</figcaption>
+  </figure>
+</main>
+
+<footer>
+  <div>通用手势：按住＝说话 · 松开＝发送 · 双击＝切换引擎 · 长按＝设置</div>
+  <div>文字均为示例数据 · miwatch-voice · 368×448 · 圆角 62px</div>
+</footer>
+</body>
+</html>

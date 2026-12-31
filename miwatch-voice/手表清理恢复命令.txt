@@ -1,0 +1,35 @@
+miwatch-voice 手表清理 —— 恢复命令存档（2026-12-31）
+执行时间：2026-12-31 12:3x · 状态：全部成功
+适用：adb 已连接手表（Wi-Fi: adb connect 192.168.31.206:5555，或 USB）
+
+═══ 已禁用（pm disable-user --user 0）→ 恢复命令 ═══
+1. 小爱语音+TTS          com.xiaomi.wear.anonymous.xiaoai
+   adb shell pm enable com.xiaomi.wear.anonymous.xiaoai
+2. 运动健康(血压/心率/睡眠/步数) com.xiaomi.wear.fitness
+   adb shell pm enable com.xiaomi.wear.fitness
+3. 表盘商店              com.xiaomi.wear.market
+   adb shell pm enable com.xiaomi.wear.market
+
+═══ 已卸载（pm uninstall -k --user 0，数据保留）→ 恢复命令 ═══
+4. QQ音乐手表版   com.tencent.qqmusicwatch
+5. 搜狗地图       com.sogou.map.android.maps
+6. 航旅纵横       com.umetrip.android.msky.app
+7. 随身翻译       com.qb.qtranslator
+8. Keep           com.gotokeep.keep
+9. 老虎证券       com.tigerbrokers.stock
+10. 喜马拉雅      com.ximalayaos.wear.common
+恢复（任选）：
+   adb shell cmd package install-existing <包名>
+（-k 保留了 APK 和数据，恢复即装回；如需彻底清除：不使用 -k 重新卸载）
+
+═══ 未动过的（系统核心/常用）═══
+com.xiaomi.wear.wearable / mqs / lpa / hotwordle / com.iflytek.inputmethod.wear.xiaomi
+com.xiaomi.wear.deskclock / weather / notes / recorder / compass / sound.meter / mihome
+com.xiaomi.wear.watchface.* / com.eg.android.AlipayGphone / com.google.android.clockwork.*
+miwatch-voice / miwatch-nav
+
+═══ 12:4x 追加禁用 → 恢复命令 ═══
+11. 米家   com.xiaomi.mihome
+    adb shell pm enable com.xiaomi.mihome
+12. 天气   com.xiaomi.wear.weather
+    adb shell pm enable com.xiaomi.wear.weather

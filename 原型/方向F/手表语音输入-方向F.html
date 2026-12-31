@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手表语音输入 · 方向F 素笺</title>
+<style>
+:root{
+  --stage:#131417; --stage-fg:#dbdde2; --stage-muted:#93969e; --stage-line:rgba(255,255,255,.09);
+  --w:368px; --h:448px; --r:62px;
+  /* 本方向可调参数 */
+  --paper:#f5f1ea; --card:#fbf8f2; --ink:#26241f; --muted:#6f6a5f; --hairline:#e2dbcd;
+  --accent:#c8442c; --accent-deep:#a83620;
+  --font-body:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --font-hand:KaiTi,"楷体","Kaiti SC",serif;
+  --font-mono:Consolas,"Cascadia Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--stage);
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--stage-fg);font-family:var(--font-body);padding:52px 44px 60px;
+}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--stage-muted);text-transform:uppercase}
+h1{font-size:27px;font-weight:600;letter-spacing:-.01em;margin-top:10px}
+.lede{font-size:14.5px;line-height:1.65;color:var(--stage-muted);margin-top:12px;max-width:660px}
+.specs{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.specs span{border:1px solid var(--stage-line);border-radius:999px;padding:5px 13px;font-size:12px;letter-spacing:.05em;color:var(--stage-muted)}
+.watchrow{display:flex;gap:44px;flex-wrap:wrap;margin-top:44px}
+.watch{margin:0}
+.watch .tag{font-size:12px;letter-spacing:.14em;color:var(--stage-muted);margin-bottom:14px}
+.device{padding:14px;border-radius:calc(var(--r) + 14px);background:#1c1e22;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 26px 64px rgba(0,0,0,.55);width:fit-content}
+.screen{width:var(--w);height:var(--h);border-radius:var(--r);overflow:hidden;position:relative;
+  background:var(--paper);color:var(--ink);font-family:var(--font-body)}
+.notes{font-size:12.5px;line-height:1.75;color:var(--stage-muted);margin-top:16px;max-width:396px}
+.notes b{color:var(--stage-fg);font-weight:600}
+footer{margin-top:52px;border-top:1px solid var(--stage-line);padding-top:20px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--stage-muted);line-height:1.7}
+/* ---------- 屏内 ---------- */
+.top{position:absolute;top:38px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:9px;
+  font-size:13px;letter-spacing:.1em;color:var(--muted)}
+.dot{width:6.5px;height:6.5px;border-radius:50%;background:var(--hairline)}
+.dot.live{background:var(--accent)}
+.wave{position:absolute;top:108px;left:0;right:0;height:34px;display:flex;justify-content:center;align-items:flex-end;gap:4px}
+.wave i{width:4px;border-radius:2px;background:var(--ink);opacity:.75;height:30%;
+  animation:eq .8s ease-in-out infinite alternate}
+.wave i:nth-child(2n){animation-duration:.6s;height:65%}
+.wave i:nth-child(3n){animation-duration:1.05s;height:90%}
+.wave i:nth-child(4n){animation-duration:.75s;height:45%}
+@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1.25)}}
+.bigbtn{position:absolute;top:176px;left:50%;width:168px;height:168px;margin-left:-84px;border-radius:50%;
+  border:none;background:var(--accent);color:#faf6ef;cursor:pointer;
+  box-shadow:0 14px 30px rgba(200,68,44,.32),inset 0 1px 0 rgba(255,255,255,.22);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.bigbtn svg{width:44px;height:44px;stroke-width:1.7}
+.bigbtn .hint{font-size:16px;letter-spacing:.3em;text-indent:.3em}
+.bigbtn.hot{background:var(--accent-deep);box-shadow:0 6px 16px rgba(168,54,32,.4),inset 0 3px 8px rgba(0,0,0,.25);transform:scale(.97)}
+.bigbtn.hot::after,.bigbtn.hot::before{content:"";position:absolute;inset:0;border-radius:50%;
+  border:1.5px solid rgba(200,68,44,.4);animation:ripple 1.6s ease-out infinite}
+.bigbtn.hot::before{animation-delay:.8s}
+@keyframes ripple{from{transform:scale(1);opacity:.9}to{transform:scale(1.45);opacity:0}}
+.partial{position:absolute;top:368px;left:44px;right:44px;text-align:center;font-family:var(--font-hand);
+  font-size:21px;line-height:1.5;color:var(--ink)}
+.caret{display:inline-block;width:2px;height:18px;background:var(--accent);vertical-align:-2px;margin-left:3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* 便签卡 */
+.note{position:absolute;top:130px;left:40px;right:40px;background:var(--card);border:1px solid var(--hairline);
+  border-radius:18px;padding:24px 24px 20px;box-shadow:0 10px 24px rgba(38,36,31,.08)}
+.note .txt{font-family:var(--font-hand);font-size:22px;line-height:1.6;color:var(--ink)}
+.seal{position:absolute;right:16px;bottom:-14px;width:40px;height:40px;background:var(--accent);border-radius:9px;
+  color:#faf6ef;font-family:var(--font-hand);font-size:15px;line-height:1.3;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  box-shadow:0 4px 10px rgba(200,68,44,.3)}
+.stat{position:absolute;top:322px;left:0;right:0;text-align:center;font-family:var(--font-mono);
+  font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.back{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);border:1px solid var(--hairline);background:none;
+  color:var(--muted);border-radius:999px;padding:10px 26px;font-size:13px;letter-spacing:.18em;text-indent:.09em;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">miwatch-voice · 设计方向 F</div>
+  <h1>素笺 — 纸白底上的朱砂键</h1>
+  <p class="lede">六版里唯一的浅色方向：暖纸白高对比，户外直读；识别结果落在一张便签卡上，楷体排字，右下角盖一枚朱砂「印」。按键是整块朱砂圆，状态靠涟漪与墨色声浪表达。</p>
+  <div class="specs"><span>368 × 448</span><span>圆角 62 px</span><span>三状态</span><span>示例数据</span></div>
+</header>
+
+<main class="watchrow">
+  <figure class="watch">
+    <div class="tag">01 · 待机</div>
+    <div class="device"><div class="screen">
+      <div class="top"><span class="dot"></span>12月30日 · 周三 · 已连接</div>
+      <button class="bigbtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+        <span class="hint">按住说话</span>
+      </button>
+    </div></div>
+    <figcaption class="notes"><b>待机</b>：整屏只有日期行和一枚朱砂圆键，白字反白在朱底上，纸面留白呼吸。</figcaption>
+  </figure>
+
+  <figure class="watch">
+    <div class="tag">02 · 聆听中</div>
+    <div class="device"><div class="screen">
+      <div class="top"><span class="dot live"></span>聆听中</div>
+      <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="bigbtn hot"><span class="hint">松手发送</span></button>
+      <div class="partial">明天下午三点提醒我给老周<span class="caret"></span></div>
+    </div></div>
+    <figcaption class="notes"><b>聆听</b>：按键下沉变深朱并荡出两圈涟漪，键上方一排墨色声浪随音量起伏，识别文字以楷体实时上屏。</figcaption>
+  </figure>
+
+  <figure class="watch">
+    <div class="tag">03 · 已输入</div>
+    <div class="device"><div class="screen">
+      <div class="top"><span class="dot"></span>12月30日 · 周三 · 已连接</div>
+      <div class="note">
+        <div class="txt">明天下午三点提醒我给老周回电话。</div>
+        <div class="seal">已<br>入</div>
+      </div>
+      <div class="stat">15 字 · 0.4 秒</div>
+      <button class="back">回待机</button>
+    </div></div>
+    <figcaption class="notes"><b>完成</b>：结果变成一张便签卡，楷体排字，右下角骑缝盖一枚朱砂「已入」印——第二个也是最后一个朱色元素。</figcaption>
+  </figure>
+</main>
+
+<footer>
+  <div>通用手势：按住＝说话 · 松开＝发送 · 双击＝切换引擎 · 长按＝设置</div>
+  <div>文字均为示例数据 · miwatch-voice · 368×448 · 圆角 62px</div>
+</footer>
+</body>
+</html>
