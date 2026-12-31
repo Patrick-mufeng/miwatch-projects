@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手表语音输入 · 方向C 字幕流</title>
+<style>
+:root{
+  --stage:#131417; --stage-fg:#dbdde2; --stage-muted:#93969e; --stage-line:rgba(255,255,255,.09);
+  --w:368px; --h:448px; --r:62px;
+  /* 本方向可调参数 */
+  --bg:#0b1116; --fg:#e6eef2; --muted:rgba(214,232,240,.62); --hairline:rgba(214,232,240,.2);
+  --accent:#2fb8a6;
+  --font-body:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --font-mono:Consolas,"Cascadia Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--stage);
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--stage-fg);font-family:var(--font-body);padding:52px 44px 60px;
+}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--stage-muted);text-transform:uppercase}
+h1{font-size:27px;font-weight:600;letter-spacing:-.01em;margin-top:10px}
+.lede{font-size:14.5px;line-height:1.65;color:var(--stage-muted);margin-top:12px;max-width:660px}
+.specs{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.specs span{border:1px solid var(--stage-line);border-radius:999px;padding:5px 13px;font-size:12px;letter-spacing:.05em;color:var(--stage-muted)}
+.watchrow{display:flex;gap:44px;flex-wrap:wrap;margin-top:44px}
+.watch{margin:0}
+.watch .tag{font-size:12px;letter-spacing:.14em;color:var(--stage-muted);margin-bottom:14px}
+.device{padding:14px;border-radius:calc(var(--r) + 14px);background:#1c1e22;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 26px 64px rgba(0,0,0,.55);width:fit-content}
+.screen{width:var(--w);height:var(--h);border-radius:var(--r);overflow:hidden;position:relative;
+  background:var(--bg);color:var(--fg);font-family:var(--font-body)}
+.notes{font-size:12.5px;line-height:1.75;color:var(--stage-muted);margin-top:16px;max-width:396px}
+.notes b{color:var(--stage-fg);font-weight:600}
+footer{margin-top:52px;border-top:1px solid var(--stage-line);padding-top:20px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--stage-muted);line-height:1.7}
+/* ---------- 屏内 ---------- */
+.top{position:absolute;top:36px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px;
+  font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.top .mono{font-family:var(--font-mono);letter-spacing:.1em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--hairline)}
+.dot.live{background:var(--accent)}
+.caps{position:absolute;top:104px;left:34px;right:34px;bottom:140px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;text-align:center}
+.line{font-size:15px;line-height:1.6;color:var(--muted)}
+.line.prev2{font-size:13px;color:rgba(214,232,240,.52)}
+.cur{font-size:20px;line-height:1.6;color:var(--fg)}
+.cur.big{font-size:24px}
+.caret{display:inline-block;width:2px;height:20px;background:var(--accent);vertical-align:-2px;margin-left:3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pill{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);height:62px;min-width:200px;padding:0 26px;
+  border-radius:999px;border:1px solid var(--hairline);background:rgba(214,232,240,.05);
+  display:flex;align-items:center;justify-content:center;gap:12px;color:var(--fg);
+  font-size:14px;letter-spacing:.2em;text-indent:.1em;cursor:pointer}
+.pill svg{width:22px;height:22px;stroke-width:1.7}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px}
+.eq i{width:3.5px;border-radius:2px;background:var(--accent);height:40%;animation:eq .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-duration:.6s;height:90%}
+.eq i:nth-child(3){animation-duration:1s;height:60%}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1.3)}}
+.done-mark{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#07211d;
+  align-items:center;justify-content:center;margin-left:8px;vertical-align:-3px}
+.done-mark svg{width:12px;height:12px;stroke-width:2.6}
+.toast{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.1em;color:var(--muted)}
+.empty{position:absolute;inset:90px 40px 130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+.ringmic{width:120px;height:120px;border:1px solid var(--hairline);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--fg)}
+.ringmic svg{width:38px;height:38px;stroke-width:1.7}
+.hint{font-size:14px;line-height:1.7;color:var(--muted);max-width:230px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">miwatch-voice · 设计方向 C</div>
+  <h1>字幕流 — 屏幕就是一块字幕屏</h1>
+  <p class="lede">把「识别结果」放在舞台正中：说完的句子沉下去变灰，正在说的话在屏幕中央实时生长。适合长段落连续口述，回看前几句一目了然。</p>
+  <div class="specs"><span>368 × 448</span><span>圆角 62 px</span><span>三状态</span><span>示例数据</span></div>
+</header>
+
+<main class="watchrow">
+  <figure class="watch">
+    <div class="tag">01 · 待机</div>
+    <div class="device"><div class="screen">
+      <div class="top"><span class="dot"></span>豆包云端 · 已连接</div>
+      <div class="empty">
+        <div class="ringmic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+        </div>
+        <div class="hint">按下开始，说的话会实时落到屏幕上</div>
+      </div>
+      <button class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+        按住
+      </button>
+    </div></div>
+    <figcaption class="notes"><b>待机</b>：空态只留一枚细环麦克风和一句说明，底部胶囊键兼作状态条（连接断开时边框转警示色）。</figcaption>
+  </figure>
+
+  <figure class="watch">
+    <div class="tag">02 · 聆听中</div>
+    <div class="device"><div class="screen">
+      <div class="top"><span class="dot live"></span>聆听中<span class="mono">00:04</span></div>
+      <div class="caps">
+        <div class="line prev2">好的，会议纪要我整理一份。</div>
+        <div class="line">这版先按三个议题走</div>
+        <div class="cur">明天下午三点提醒我给老周<span class="caret"></span></div>
+      </div>
+      <button class="pill">
+        <span class="eq"><i></i><i></i><i></i></span>
+        松手发送
+      </button>
+    </div></div>
+    <figcaption class="notes"><b>聆听</b>：历史字幕最多留两行逐级变灰，当前句居中放大、青色光标实时增长；胶囊键内三根青色电平柱随音量跳动。</figcaption>
+  </figure>
+
+  <figure class="watch">
+    <div class="tag">03 · 已输入</div>
+    <div class="device"><div class="screen">
+      <div class="top"><span class="dot"></span>豆包云端 · 已连接</div>
+      <div class="caps">
+        <div class="line prev2">好的，会议纪要我整理一份。</div>
+        <div class="cur big">明天下午三点提醒我给老周回电话。<span class="done-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 9-10"/></svg></span></div>
+      </div>
+      <div class="toast">已输入 15 字 · 0.4 秒</div>
+    </div></div>
+    <figcaption class="notes"><b>完成</b>：当前句落定并在句尾点上一枚青色对勾，底部一行等宽统计；2.5 秒后字幕整体下沉回待机。</figcaption>
+  </figure>
+</main>
+
+<footer>
+  <div>通用手势：按住＝说话 · 松开＝发送 · 双击＝切换引擎 · 长按＝设置</div>
+  <div>文字均为示例数据 · miwatch-voice · 368×448 · 圆角 62px</div>
+</footer>
+</body>
+</html>

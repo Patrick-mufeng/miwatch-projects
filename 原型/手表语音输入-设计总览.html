@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手表语音输入 · 设计方向总览</title>
+<style>
+:root{
+  --stage:#101114; --fg:#dcdfe4; --muted:#8f939b; --line:rgba(255,255,255,.09);
+  --font-body:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--stage);
+  background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--fg);font-family:var(--font-body);padding:52px 44px 64px}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+h1{font-size:28px;font-weight:600;letter-spacing:-.01em;margin-top:10px}
+.lede{font-size:14.5px;line-height:1.7;color:var(--muted);margin-top:12px;max-width:700px}
+.lede b{color:var(--fg);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:30px;margin-top:40px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#17181c}
+.thumb{position:relative;height:300px;overflow:hidden}
+.thumb iframe{width:1440px;height:1030px;border:0;transform:scale(.3);transform-origin:0 0;pointer-events:none}
+.meta{padding:16px 20px 18px;border-top:1px solid var(--line)}
+.meta h2{font-size:16.5px;font-weight:600;letter-spacing:.02em}
+.meta h2 a{color:var(--fg);text-decoration:none}
+.meta h2 .no{color:var(--muted);font-weight:400;margin-right:8px}
+.meta p{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:7px}
+.meta .open{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--fg);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;letter-spacing:.06em}
+.note{margin-top:26px;font-size:12.5px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">miwatch-voice · 手表语音输入</div>
+  <h1>六版界面方向</h1>
+  <p class="lede">同一套三状态（<b>待机 → 聆听中 → 已输入</b>）在 368 × 448、62px 圆角真机画布上的六种表达。点卡片标题或「打开」看单版 1:1 大图；每页底部统一手势：按住＝说话 · 松开＝发送 · 双击＝切换引擎 · 长按＝设置。</p>
+</header>
+
+<main class="grid">
+  <section class="card">
+    <div class="thumb"><iframe src="./方向A/手表语音输入-方向A.html" title="方向A 墨屏" loading="lazy"></iframe></div>
+    <div class="meta">
+      <h2><span class="no">A</span><a href="./方向A/手表语音输入-方向A.html">墨屏</a></h2>
+      <p>OLED 纯黑，环、字、点三种元素；整屏中心即按键，44 根细杆绕成环形声浪。元素最少、夜间最省电。</p>
+      <a class="open" href="./方向A/手表语音输入-方向A.html">打开 1:1 大图</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="thumb"><iframe src="./方向B/手表语音输入-方向B.html" title="方向B 舷窗仪表" loading="lazy"></iframe></div>
+    <div class="meta">
+      <h2><span class="no">B</span><a href="./方向B/手表语音输入-方向B.html">舷窗仪表</a></h2>
+      <p>深灰座舱 + 琥珀荧光：270° 弧形电平表、等宽计时读数、压杆式 PTT。说话状态一眼可读。</p>
+      <a class="open" href="./方向B/手表语音输入-方向B.html">打开 1:1 大图</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="thumb"><iframe src="./方向C/手表语音输入-方向C.html" title="方向C 字幕流" loading="lazy"></iframe></div>
+    <div class="meta">
+      <h2><span class="no">C</span><a href="./方向C/手表语音输入-方向C.html">字幕流</a></h2>
+      <p>屏幕就是字幕屏：说完的句子下沉变灰，当前句居中实时生长。适合长段落连续口述。</p>
+      <a class="open" href="./方向C/手表语音输入-方向C.html">打开 1:1 大图</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="thumb"><iframe src="./方向D/手表语音输入-方向D.html" title="方向D 计时表盘" loading="lazy"></iframe></div>
+    <div class="meta">
+      <h2><span class="no">D</span><a href="./方向D/手表语音输入-方向D.html">计时表盘</a></h2>
+      <p>拟物：金属表圈、刻度盘面、副表盘秒针计时、中央计时推钮即 PTT，录音时亮起朱红电平弧。</p>
+      <a class="open" href="./方向D/手表语音输入-方向D.html">打开 1:1 大图</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="thumb"><iframe src="./方向E/手表语音输入-方向E.html" title="方向E 极光呼吸" loading="lazy"></iframe></div>
+    <div class="meta">
+      <h2><span class="no">E</span><a href="./方向E/手表语音输入-方向E.html">极光呼吸</a></h2>
+      <p>深色玻璃卡片 + 屏角极光呼吸光，录音时光随音量加速脉动；夜间观感最好。</p>
+      <a class="open" href="./方向E/手表语音输入-方向E.html">打开 1:1 大图</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="thumb"><iframe src="./方向F/手表语音输入-方向F.html" title="方向F 素笺" loading="lazy"></iframe></div>
+    <div class="meta">
+      <h2><span class="no">F</span><a href="./方向F/手表语音输入-方向F.html">素笺</a></h2>
+      <p>唯一的浅色方向：暖纸白高对比，户外直读；结果落成便签卡、楷体排字、盖一枚朱砂「已入」印。</p>
+      <a class="open" href="./方向F/手表语音输入-方向F.html">打开 1:1 大图</a>
+    </div>
+  </section>
+</main>
+
+<p class="note">所有页面为纯 HTML 可直接双击打开；内容中的文字、时长、耗时均为示例数据。选定方向后按它落 Android 实现（Kotlin / Canvas，遵守 ROM 的显式宽度与 62px 圆角约束）。</p>
+</body>
+</html>

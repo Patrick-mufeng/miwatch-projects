@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手表语音输入 · PC 端选择卡（方向B 同语言）</title>
+<style>
+:root{
+  --stage:#131417; --stage-fg:#dbdde2; --stage-muted:#93969e; --stage-line:rgba(255,255,255,.09);
+  /* 本方向可调参数（与方向B手表稿一致） */
+  --bg:#17191d; --panel:rgba(240,166,60,.14); --fg:#e8e3d5; --muted:#8f8a7c; --dim:rgba(232,227,213,.55);
+  --accent:#f0a63c;
+  --font-body:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --font-mono:Consolas,"Cascadia Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--stage);
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--stage-fg);font-family:var(--font-body);padding:52px 44px 60px;
+}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--stage-muted);text-transform:uppercase}
+h1{font-size:27px;font-weight:600;letter-spacing:-.01em;margin-top:10px}
+.lede{font-size:14.5px;line-height:1.65;color:var(--stage-muted);margin-top:12px;max-width:700px}
+.lede b{color:var(--stage-fg);font-weight:600}
+.specs{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.specs span{border:1px solid var(--stage-line);border-radius:999px;padding:5px 13px;font-size:12px;letter-spacing:.05em;color:var(--stage-muted)}
+.duo{display:flex;gap:44px;flex-wrap:wrap;margin-top:44px;align-items:flex-start}
+.pcol{max-width:640px}
+.ptag{font-size:12px;letter-spacing:.14em;color:var(--stage-muted);margin-bottom:14px}
+.panel{width:640px;border-radius:18px;background:var(--bg);color:var(--fg);
+  box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07);padding:18px 20px 16px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.pt{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;color:var(--muted)}
+.pt::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:1px}
+.keys{font-size:12px;color:var(--muted);letter-spacing:.04em}
+kbd{font-family:var(--font-mono);font-size:11.5px;color:var(--fg);border:1px solid rgba(232,227,213,.3);
+  border-bottom-width:2px;border-radius:6px;padding:1px 7px;margin:0 2px;background:rgba(255,255,255,.04)}
+.opts{display:flex;gap:14px}
+.opt{flex:1;border:1px solid rgba(232,227,213,.16);border-radius:14px;padding:14px 16px;min-width:0}
+.opt.focus{border-color:rgba(240,166,60,.65);background:rgba(240,166,60,.05)}
+.ohead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.kbadge{font-family:var(--font-mono);font-size:12.5px;width:24px;height:24px;border-radius:7px;
+  border:1px solid rgba(232,227,213,.3);display:flex;align-items:center;justify-content:center;color:var(--fg)}
+.opt.focus .kbadge{background:var(--accent);border-color:var(--accent);color:#12100a}
+.olabel{font-size:14px;letter-spacing:.06em;color:var(--fg);font-weight:600}
+.ocount{margin-left:auto;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted)}
+.obody{font-size:15px;line-height:1.7;color:var(--fg)}
+.obody.polish .row{display:flex;gap:8px}
+.obody.polish .row b{color:var(--dim);font-family:var(--font-mono);font-weight:600}
+.obody.scroll{position:relative;max-height:132px;overflow:hidden}
+.obody.scroll::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;
+  background:linear-gradient(rgba(23,25,29,0),var(--bg))}
+.pstat{margin-top:14px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted);
+  border-top:1px solid rgba(232,227,213,.1);padding-top:12px}
+.pnotes{font-size:12.5px;line-height:1.8;color:var(--stage-muted);margin-top:16px}
+.pnotes b{color:var(--stage-fg);font-weight:600}
+.flow{margin-top:52px;border-top:1px solid var(--stage-line);padding-top:24px}
+.flow h2{font-size:16px;font-weight:600;letter-spacing:.02em;margin-bottom:14px}
+.steps{display:flex;flex-wrap:wrap;gap:14px}
+.step{flex:1;min-width:240px;border:1px solid var(--stage-line);border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.7;color:var(--stage-muted)}
+.step b{display:block;color:var(--stage-fg);font-size:13px;margin-bottom:6px}
+.step .n{font-family:var(--font-mono);color:var(--accent);margin-right:8px}
+footer{margin-top:40px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--stage-muted);line-height:1.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">miwatch-voice · PC 端浮层 · 与方向B同一视觉语言</div>
+  <h1>电脑端选择卡 — 两个结果，你说了算</h1>
+  <p class="lede">松手后<b>原文即刻打进光标处</b>（从不等 AI）；润色完成后，屏幕底部中央弹出选择卡：<b>左边原文、右边润色</b>，按 <kbd>1</kbd>/<kbd>2</kbd> 二选一。选润色则原位替换（Ctrl+Z 可恢复），选原文则什么都不动。识别过程中沿用 DoubaoVoiceIME 自带的底部实时浮层，选择卡出现在其上方。</p>
+  <div class="specs"><span>底部居中停靠 · 不遮光标行</span><span>键盘 1 / 2 / Esc</span><span>继续打字＝自动保留原文</span><span>示例数据</span></div>
+</header>
+
+<main class="duo">
+  <div class="pcol">
+    <div class="ptag">场景一 · 短文本（一句话口述）</div>
+    <div class="panel">
+      <div class="phead"><span class="pt">VOICE · 选择结果</span><span class="keys"><kbd>1</kbd><kbd>2</kbd> 选择 · <kbd>Esc</kbd> 保留原文</span></div>
+      <div class="opts">
+        <div class="opt focus">
+          <div class="ohead"><span class="kbadge">1</span><span class="olabel">原文 · 已输入</span><span class="ocount">15 字</span></div>
+          <div class="obody">明天下午三点提醒我给老周回电话。</div>
+        </div>
+        <div class="opt">
+          <div class="ohead"><span class="kbadge">2</span><span class="olabel">润色 · 建议</span><span class="ocount">17 字</span></div>
+          <div class="obody polish">提醒：明天 15:00 给老周回电话。</div>
+        </div>
+      </div>
+      <div class="pstat">豆包云端 · 识别 0.4 秒 · 整理 0.8 秒 · 8 秒后自动保留原文</div>
+    </div>
+    <p class="pnotes"><b>焦点默认停在「原文」</b>——误按 Enter 也是安全结果；要润色按一下 <kbd>2</kbd> 即可。焦点状态即选中状态：高亮边框 + 数字徽标反色。</p>
+  </div>
+
+  <div class="pcol">
+    <div class="ptag">场景二 · 长文本（段落口述，两栏限高滚动）</div>
+    <div class="panel">
+      <div class="phead"><span class="pt">VOICE · 选择结果</span><span class="keys"><kbd>1</kbd><kbd>2</kbd> 选择 · <kbd>Esc</kbd> 保留原文</span></div>
+      <div class="opts">
+        <div class="opt">
+          <div class="ohead"><span class="kbadge">1</span><span class="olabel">原文 · 已输入</span><span class="ocount">47 字</span></div>
+          <div class="obody scroll">今天下午的会主要聊了三件事，第一是新版本的发布时间定在下周三，第二是客服反馈的登录问题已经修复，让测试再回归一遍，第三就是下个月的排期，大家今天下班前把需求提交上来。</div>
+        </div>
+        <div class="opt focus">
+          <div class="ohead"><span class="kbadge">2</span><span class="olabel">润色 · 建议</span><span class="ocount">42 字</span></div>
+          <div class="obody polish scroll"><span class="row"><b>1.</b>新版本定于下周三发布；</span><span class="row"><b>2.</b>客服反馈的登录问题已修复，待测试回归；</span><span class="row"><b>3.</b>下月排期：请于今日下班前提交需求。</span></div>
+        </div>
+      </div>
+      <div class="pstat">47 字 → 42 字 · 识别 1.2 秒 · 整理 0.8 秒 · 两栏各自滚动 · 8 秒后自动保留原文</div>
+    </div>
+    <p class="pnotes"><b>长文策略</b>：两栏各自限高（约 132px ≈ 5 行）独立滚动，底部渐隐提示还有内容；超过约 200 字进入紧凑模式——只有焦点栏展开滚动，另一栏折叠为「首行 + 字数」。润色版若为结构化列表则按行渲染。</p>
+  </div>
+</main>
+
+<section class="flow">
+  <h2>完整时间线</h2>
+  <div class="steps">
+    <div class="step"><b><span class="n">01</span>松手</b>原文 0.3–0.5 秒内打进光标处，继续用电脑，不用等任何东西。</div>
+    <div class="step"><b><span class="n">02</span>识别完成</b>手表弧线转灰白；若开了 AI 整理，底部实时浮层收起。</div>
+    <div class="step"><b><span class="n">03</span>整理完成（约 +0.8 秒）</b>弹出选择卡，手表同步显示「整理中 → 已整理」读数。</div>
+    <div class="step"><b><span class="n">04</span>二选一</b><kbd>1</kbd> 保留原文（什么都不动）· <kbd>2</kbd> 原位替换为润色版（Ctrl+Z 可恢复）；继续打字、点击别处、Esc 或 8 秒无操作 ＝ 保留原文。</div>
+  </div>
+</section>
+
+<footer>
+  <div>M2 可选增强：差异高亮（两栏标出改动词）· 焦点自动跟随你历史上更常选的一栏</div>
+  <div>文字均为示例数据 · miwatch-voice · 与方向B手表稿同一套色彩与字体变量</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>miwatch-voice · 应用图标设计</title>
+<style>
+:root{
+  --stage:#131417; --stage-fg:#dbdde2; --stage-muted:#93969e; --stage-line:rgba(255,255,255,.09);
+  --bg:#0F1214; --accent:#F0A63C; --fg:#E8E3D5; --font:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --mono:Consolas,"Cascadia Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--stage);
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--stage-fg);font-family:var(--font);padding:52px 44px 60px}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--stage-muted);text-transform:uppercase}
+h1{font-size:27px;font-weight:600;letter-spacing:-.01em;margin-top:10px}
+.lede{font-size:14.5px;line-height:1.65;color:var(--stage-muted);margin-top:12px;max-width:700px}
+.lede b{color:var(--stage-fg)}
+.variants{display:flex;gap:40px;flex-wrap:wrap;margin-top:44px}
+.variant{max-width:520px}
+.vtag{font-size:12px;letter-spacing:.14em;color:var(--stage-muted);margin-bottom:14px}
+.vtag b{color:var(--stage-fg)}
+.vname{font-size:17px;font-weight:600;margin-top:14px}
+.vdesc{font-size:12.5px;line-height:1.7;color:var(--stage-muted);margin-top:8px}
+.row{display:flex;gap:22px;align-items:flex-end;margin-top:16px}
+.cell{text-align:center}
+.cell .lab{font-size:11px;color:var(--stage-muted);margin-top:8px;font-family:var(--mono);letter-spacing:.08em}
+.bezel{width:192px;height:192px;border-radius:50%;background:#000;padding:9px;
+  box-shadow:inset 0 0 0 2px #2b2d31, 0 14px 34px rgba(0,0,0,.5)}
+.bezel svg{width:100%;height:100%;border-radius:50%}
+.tile{width:96px;height:96px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+  background:#e8eaed}
+.tile.dark{background:#26282c}
+.maskrow{display:flex;gap:12px;margin-top:16px;align-items:flex-end}
+.mask{width:64px;height:64px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mask.circle{border-radius:50%}
+.mask.squircle{border-radius:22px}
+.mask.square{border-radius:0}
+.mask .lab2{position:absolute}
+.masks{position:relative}
+footer{margin-top:52px;border-top:1px solid var(--stage-line);padding-top:20px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--stage-muted);line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">miwatch-voice · 应用图标</div>
+  <h1>三个候选方案</h1>
+  <p class="lede">全部沿用方向 B 的视觉语言（深灰座舱 + 琥珀弧 + 蜡白麦克风）。按 Android 自适应图标规范设计（108dp 画布，内容收纳在 66dp 安全区内），圆形/方圆/方形蒙版均不会裁坏。<b>推荐 A</b>——与表上仪表盘同源，一眼认出。</p>
+</header>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- A 弧窗麦克风 -->
+    <symbol id="ic-a" viewBox="0 0 108 108">
+      <rect width="108" height="108" fill="#0F1214"/>
+      <circle cx="54" cy="54" r="44" fill="none" stroke="#1B232B" stroke-width="1.5"/>
+      <path d="M31.4,76.6 A32,32 0 1,1 76.6,76.6" fill="none" stroke="#F0A63C" stroke-width="6.5" stroke-linecap="round"/>
+      <circle cx="54" cy="86" r="3" fill="#F0A63C"/>
+      <path d="M47.5,42.5 A6.5,6.5 0 0,1 60.5,42.5 L60.5,51.5 A6.5,6.5 0 0,1 47.5,51.5 L47.5,42.5 Z" fill="#E8E3D5"/>
+      <path d="M44,50 A10,10 0 0,0 64,50 L54,60 L54,69" fill="none" stroke="#E8E3D5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- B 全环声波 -->
+    <symbol id="ic-b" viewBox="0 0 108 108">
+      <rect width="108" height="108" fill="#0F1214"/>
+      <circle cx="54" cy="54" r="32" fill="none" stroke="#F0A63C" stroke-width="6"/>
+      <g fill="#E8E3D5">
+        <rect x="36" y="48" width="4.5" height="12" rx="2.25"/>
+        <rect x="45.75" y="42" width="4.5" height="24" rx="2.25"/>
+        <rect x="55.5" y="37" width="4.5" height="34" rx="2.25"/>
+        <rect x="65.25" y="43" width="4.5" height="22" rx="2.25"/>
+        <rect x="75" y="49" width="4.5" height="10" rx="2.25"/>
+      </g>
+    </symbol>
+    <!-- C 琥珀圆盘 -->
+    <symbol id="ic-c" viewBox="0 0 108 108">
+      <rect width="108" height="108" fill="#F0A63C"/>
+      <circle cx="54" cy="54" r="38" fill="none" stroke="#D8922E" stroke-width="2"/>
+      <path d="M45.5,40 A8.5,8.5 0 0,1 62.5,40 L62.5,52 A8.5,8.5 0 0,1 45.5,52 L45.5,40 Z" fill="#12100A"/>
+      <path d="M41,50 A13,13 0 0,0 67,50 L54,63 L54,72 L62,72" fill="none" stroke="#12100A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="variants">
+  <section class="variant" data-variant="A">
+    <div class="vtag">方案 A · <b>推荐</b></div>
+    <div class="row">
+      <div class="cell"><div class="bezel"><svg viewBox="0 0 108 108"><use href="#ic-a"/></svg></div><div class="lab">表蒙 192</div></div>
+      <div class="cell"><svg viewBox="0 0 108 108" width="96" height="96"><use href="#ic-a"/></svg><div class="lab">96</div></div>
+      <div class="cell"><svg viewBox="0 0 108 108" width="48" height="48"><use href="#ic-a"/></svg><div class="lab">48</div></div>
+      <div class="cell"><div class="tile dark"><svg viewBox="0 0 108 108" width="72" height="72"><use href="#ic-a"/></svg></div><div class="lab">启动器</div></div>
+    </div>
+    <div class="vname">弧窗麦克风</div>
+    <p class="vdesc">270° 琥珀弧 + 缺口定位点 + 蜡白麦克风——与手表上的仪表盘完全同源。小尺寸下麦克风轮廓依旧清晰。</p>
+    <div class="masks">
+      <div class="maskrow">
+        <div class="cell"><div class="mask circle"><svg viewBox="0 0 108 108" width="64" height="64"><use href="#ic-a"/></svg></div><div class="lab">圆</div></div>
+        <div class="cell"><div class="mask squircle"><svg viewBox="0 0 108 108" width="64" height="64"><use href="#ic-a"/></svg></div><div class="lab">方圆</div></div>
+        <div class="cell"><div class="mask square"><svg viewBox="0 0 108 108" width="64" height="64"><use href="#ic-a"/></svg></div><div class="lab">方</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="variant" data-variant="B">
+    <div class="vtag">方案 B</div>
+    <div class="row">
+      <div class="cell"><div class="bezel"><svg viewBox="0 0 108 108"><use href="#ic-b"/></svg></div><div class="lab">表蒙 192</div></div>
+      <div class="cell"><svg viewBox="0 0 108 108" width="96" height="96"><use href="#ic-b"/></svg><div class="lab">96</div></div>
+      <div class="cell"><svg viewBox="0 0 108 108" width="48" height="48"><use href="#ic-b"/></svg><div class="lab">48</div></div>
+      <div class="cell"><div class="tile dark"><svg viewBox="0 0 108 108" width="72" height="72"><use href="#ic-b"/></svg></div><div class="lab">启动器</div></div>
+    </div>
+    <div class="vname">全环声波</div>
+    <p class="vdesc">完整琥珀环 + 蜡白声波柱，语音属性最强，小尺寸下识别度高，但与表内 UI 的关联弱一些。</p>
+    <div class="masks">
+      <div class="maskrow">
+        <div class="cell"><div class="mask circle"><svg viewBox="0 0 108 108" width="64" height="64"><use href="#ic-b"/></svg></div><div class="lab">圆</div></div>
+        <div class="cell"><div class="mask squircle"><svg viewBox="0 0 108 108" width="64" height="64"><use href="#ic-b"/></svg></div><div class="lab">方圆</div></div>
+        <div class="cell"><div class="mask square"><svg viewBox="0 0 108 108" width="64" height="64"><use href="#ic-b"/></svg></div><div class="lab">方</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="variant" data-variant="C">
+    <div class="vtag">方案 C</div>
+    <div class="row">
+      <div class="cell"><div class="bezel"><svg viewBox="0 0 108 108"><use href="#ic-c"/></svg></div><div class="lab">表蒙 192</div></div>
+      <div class="cell"><svg viewBox="0 0 108 108" width="96" height="96"><use href="#ic-c"/></svg><div class="lab">96</div></div>
+      <div class="cell"><svg viewBox="0 0 108 108" width="48" height="48"><use href="#ic-c"/></svg><div class="lab">48</div></div>
+      <div class="cell"><div class="tile"><svg viewBox="0 0 108 108" width="72" height="72"><use href="#ic-c"/></svg></div><div class="lab">启动器</div></div>
+    </div>
+    <div class="vname">琥珀圆盘</div>
+    <p class="vdesc">整面琥珀 + 深色麦克风，反色设计——所有尺寸下最醒目，代价是丢了深色座舱的克制感。</p>
+    <div class="masks">
+      <div class="maskrow">
+        <div class="cell"><div class="mask circle"><svg viewBox="0 0 108 108" width="64" height="64"><use href="#ic-c"/></svg></div><div class="lab">圆</div></div>
+        <div class="cell"><div class="mask squircle"><svg viewBox="0 0 108 108" width="64" height="64"><use href="#ic-c"/></svg></div><div class="lab">方圆</div></div>
+        <div class="cell"><div class="mask square"><svg viewBox="0 0 108 108" width="64" height="64"><use href="#ic-c"/></svg></div><div class="lab">方</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>自适应图标规范：108dp 画布 · 关键内容收纳于中央 66dp 安全区 · 圆形/方圆/方形蒙版均安全</div>
+  <div>色板与方向 B 一致：#0F1214 · #F0A63C · #E8E3D5 · miwatch-voice</div>
+</footer>
+</body>
+</html>

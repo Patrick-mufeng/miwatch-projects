@@ -1,0 +1,21 @@
+# 构建产物 — 不入库,可用构建发布在 GitHub Releases
+build/
+.gradle/
+.cxx/
+captures/
+.externalNativeBuild/
+*.apk
+
+# 本机配置与日志
+local.properties
+logs/
+__pycache__/
+*.pyc
+
+# 高德专有 SDK 逆向分析材料 — 仅本地保留,不随仓库发布
+refs/_amap-sdk-inspect/
+
+# IDE
+.idea/
+*.iml
+.kotlin/

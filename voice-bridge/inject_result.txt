@@ -1,0 +1,2 @@
+﻿=== poll start 23:57:38 ===
+TIMEOUT: notepad never became foreground in 90s
